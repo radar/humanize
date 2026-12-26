@@ -10,6 +10,9 @@ RSpec.describe Humanize, "az locale" do
   end
 
   tests = [
+    [4, 'dörd'],
+    [20, 'iyirmi'],
+    [424, 'dörd yüz iyirmi dörd'],
     [8.15, 'səkkiz vergül bir beş'],
     [1002, 'min iki'],
     [2001, 'iki min bir'],
