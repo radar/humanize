@@ -114,13 +114,14 @@ module Humanize
   end
 
   class Configuration
-    attr_accessor :locale, :decimals_as
+    attr_accessor :locale, :decimals_as, :include_and
     alias default_locale locale
     alias default_locale= locale=
 
     def initialize
       @locale = :en
       @decimals_as = :digits
+      @include_and = true
     end
   end
 end

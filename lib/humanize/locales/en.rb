@@ -17,7 +17,8 @@ module Humanize
             add_grouping(parts, use_and, iteration)
           end
 
-          parts << SUB_ONE_GROUPING[remainder]
+          words = SUB_ONE_GROUPING[remainder]
+          parts << (Humanize.config.include_and ? words : words.sub(' and ', ' '))
         end
 
         iteration += 1
@@ -30,8 +31,9 @@ module Humanize
 
     def conjunction(parts, use_and)
       return '' if parts.empty?
+      return ',' unless use_and
 
-      use_and ? ' and' : ','
+      Humanize.config.include_and ? ' and' : ''
     end
 
     def add_grouping(parts, use_and, iteration)
