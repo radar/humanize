@@ -110,6 +110,15 @@ Humanize.format(42, locale: :fr) # => "quarante-deux"
 Humanize.format(1666, locale: :tr) # => "bin altı yüz altmış altı"
 ```
 
+### English conjunctions
+
+English numbers include `and` by default. To omit it both within hundreds and between groups, set `include_and` to `false`:
+
+```ruby
+Humanize.configure { |config| config.include_and = false }
+101_002.humanize # => "one hundred one thousand two"
+```
+
 ### Decimals
 
 Similarly, the default display of decimals can be overridden by passing an explicit `decimals_as:` value:
